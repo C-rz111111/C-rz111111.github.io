@@ -28,8 +28,15 @@
     <meta property="og:description"
         content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
     {% endcase %}
-    <meta property="og:image" content="{{ site.url }}{{ site.sidebar-avatar }}">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    {%- assign og_image = page.og-image | default: page.image | default: page.header-img | default: site.header-img | default: site.sidebar-avatar -%}
+    {%- if og_image contains '://' -%}
+    {%- assign og_image_url = og_image -%}
+    {%- else -%}
+    {%- assign og_image_url = og_image | prepend: '/' | prepend: site.url -%}
+    {%- endif -%}
+    <meta property="og:image" content="{{ og_image_url }}">
+    <meta property="og:url"
+        content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
     <meta property="og:site_name" content="{{ site.SEOTitle }}">
 
     <title>{% if page.title %}{{ page.title }} - {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}</title>
