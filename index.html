@@ -1,6 +1,46 @@
 ---
-layout: page
+layout: default
+hero: true
 description: "「为了那片光荣与梦想的土地」"
 ---
 
-{% include post-list.html category='文' empty='文章' %}
+<h1 class="sr-only">{{ site.title }} — 文章、诗、笔记与音乐</h1>
+
+<a class="hero" href="{{ site.baseurl }}/essays/" aria-label="进入">
+    <span class="hero-column" id="hero-column" aria-hidden="true">
+        <span class="hero-line">水鸟</span>
+        <span class="hero-line">水中鸟</span>
+        <span class="hero-line">鸟中水</span>
+        <span class="hero-line">水中鸟</span>
+    </span>
+</a>
+
+<script>
+    // 把「水鸟 / 水中鸟 / 鸟中水 / 水中鸟」这一组一直重复到页面底部。
+    // 组数随视口高度变化，所以在这里算，不写死。
+    (function () {
+        var col = document.getElementById('hero-column');
+        if (!col) return;
+
+        var group = col.innerHTML;
+
+        function fill() {
+            col.innerHTML = group;
+            var target = col.parentNode.clientHeight;
+            var guard = 0;
+            // 一次加一组，直到铺满；guard 防止死循环
+            while (col.scrollHeight < target && guard < 500) {
+                col.insertAdjacentHTML('beforeend', group);
+                guard++;
+            }
+        }
+
+        fill();
+
+        var timer;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(fill, 120);
+        });
+    })();
+</script>

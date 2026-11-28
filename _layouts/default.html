@@ -4,7 +4,7 @@
 {% include head.html %}
 
 <!-- hack iOS CSS :active style -->
-<body ontouchstart="">
+<body ontouchstart=""{% if page.hero %} class="hero-page"{% endif %}>
 
     {% include nav.html %}
     {% include search.html %}
