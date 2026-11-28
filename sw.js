@@ -189,16 +189,28 @@ self.addEventListener('fetch', event => {
     const fetched = fetch(getCacheBustingUrl(event.request), { cache: "no-store" });
     const fetchedCopy = fetched.then(resp => resp.clone());
     
-    // Call respondWith() with whatever we get first.
-    // Promise.race() resolves with first one settled (even rejected)
-    // If the fetch fails (e.g disconnected), wait for the cache.
-    // If there’s nothing in cache, wait for the fetch.
-    // If neither yields a response, return offline pages.
-    event.respondWith(
-      Promise.race([fetched.catch(_ => cached), cached])
-        .then(resp => resp || fetched)
-        .catch(_ => caches.match('offline.html'))
-    );
+    // HTML navigations go network-first: the cache used to win the race, so
+    // every content change showed up one reload late. Offline still works,
+    // because the cache is the fallback.
+    if (isNavigationReq(event.request)) {
+      event.respondWith(
+        fetched
+          .then(resp => resp || cached)
+          .catch(_ => cached)
+          .then(resp => resp || caches.match('offline.html'))
+      );
+    } else {
+      // Call respondWith() with whatever we get first.
+      // Promise.race() resolves with first one settled (even rejected)
+      // If the fetch fails (e.g disconnected), wait for the cache.
+      // If there’s nothing in cache, wait for the fetch.
+      // If neither yields a response, return offline pages.
+      event.respondWith(
+        Promise.race([fetched.catch(_ => cached), cached])
+          .then(resp => resp || fetched)
+          .catch(_ => caches.match('offline.html'))
+      );
+    }
 
     // Update the cache with the version we fetched (only for ok status)
     event.waitUntil(
