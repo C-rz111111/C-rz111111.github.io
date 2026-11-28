@@ -7,7 +7,7 @@ layout: default
 <article>
     <div class="container">
         <div class="post-container
-            {% if page.multilingual %} multilingual{% endif %}">
+            {% if page.multilingual %} multilingual{% endif %}{% if page.poem %} poem{% endif %}">
             {% if page.multilingual %}
             {% include multilingual-sel.html %}
             {% endif %}

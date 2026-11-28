@@ -484,6 +484,22 @@ img {
   color: var(--ink-soft);
 }
 
+/* ---------- 诗 ---------- */
+
+/* 诗靠换行分行，用 pre-line 让源文件里的换行直接生效，
+   作者写诗时不用在行尾补两个空格 */
+.post-container.poem {
+  font-size: 17px;
+  line-height: 2.15;
+  letter-spacing: 0.02em;
+}
+
+/* 只对段落生效：放在容器上会把模板里的缩进换行也算成空行 */
+.post-container.poem p {
+  margin: 0 0 1.6em;
+  white-space: pre-line;
+}
+
 /* ---------- 上一篇 / 下一篇 ---------- */
 
 .post-nav {
