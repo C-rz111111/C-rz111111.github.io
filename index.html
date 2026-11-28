@@ -3,36 +3,4 @@ layout: page
 description: "「为了那片光荣与梦想的土地」"
 ---
 
-<div class="post-list">
-    {% for post in paginator.posts %}
-    <article class="post-item">
-        <a class="post-item-link" href="{{ post.url | prepend: site.baseurl }}">
-            <time class="post-item-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-            <div class="post-item-body">
-                <h2 class="post-item-title">{{ post.title }}</h2>
-                {% if post.subtitle %}
-                <p class="post-item-sub">{{ post.subtitle }}</p>
-                {% endif %}
-                <p class="post-item-excerpt">{{ post.excerpt | default: post.content | strip_html | strip_newlines }}</p>
-            </div>
-        </a>
-    </article>
-    {% endfor %}
-</div>
-
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; 更新的文章</a>
-    </li>
-    {% else %}
-    <li></li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">更早的文章 &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+{% include post-list.html category='文' empty='文章' %}

@@ -1,0 +1,28 @@
+{% comment %}
+    按分类渲染文章列表
+    @param {string} category - 分类名（文 / 诗 / 笔记）
+    @param {string} empty    - 空状态里的名词
+{% endcomment %}
+{% assign _cat = include.category %}
+{% assign _posts = site.categories[_cat] %}
+
+{% if _posts and _posts.size > 0 %}
+<div class="post-list">
+    {% for post in _posts %}
+    <article class="post-item">
+        <a class="post-item-link" href="{{ post.url | prepend: site.baseurl }}">
+            <time class="post-item-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+            <div class="post-item-body">
+                <h2 class="post-item-title">{{ post.title }}</h2>
+                {% if post.subtitle %}
+                <p class="post-item-sub">{{ post.subtitle }}</p>
+                {% endif %}
+                <p class="post-item-excerpt">{{ post.excerpt | default: post.content | strip_html | strip_newlines }}</p>
+            </div>
+        </a>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">还没有{{ include.empty }}。</p>
+{% endif %}

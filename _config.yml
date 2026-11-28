@@ -17,8 +17,8 @@ github_username: C-rz111111
 
 # Build settings
 highlighter: rouge
-permalink: pretty
-paginate: 10
+# 不带分类的固定链接：以后加「诗」「笔记」也不会改变已有文章的地址
+permalink: /:year/:month/:day/:title/
 exclude:
   [
     "less",
