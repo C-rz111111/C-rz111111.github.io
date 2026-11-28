@@ -1,0 +1,106 @@
+---
+title: 音乐
+layout: default
+description: "「小样、半成品，和没写完的歌」"
+permalink: /music/
+---
+
+{% include intro-header.html type='page' short=true %}
+
+<div class="container">
+    {% if site.data.music and site.data.music.size > 0 %}
+    <div class="track-list">
+        {% for track in site.data.music %}
+        <article class="track">
+            <div class="track-head">
+                <h2 class="track-title">{{ track.title }}</h2>
+                {% if track.date %}
+                <time class="track-date" datetime="{{ track.date }}">{{ track.date }}</time>
+                {% endif %}
+            </div>
+            {% if track.note %}
+            <p class="track-note">{{ track.note }}</p>
+            {% endif %}
+            <div class="player">
+                <button class="player-toggle" type="button" aria-label="播放">
+                    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                        <path class="i-play" d="M8 5.5v13l10-6.5z" fill="currentColor" />
+                        <path class="i-pause" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z" fill="currentColor" />
+                    </svg>
+                </button>
+                <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1"
+                    aria-label="播放进度">
+                <span class="player-time">0:00 / 0:00</span>
+                <audio preload="metadata" src="{{ track.file | prepend: site.baseurl }}"></audio>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">还没有上传小样。</p>
+    {% endif %}
+</div>
+
+{% if site.data.music and site.data.music.size > 0 %}
+<script>
+    (function () {
+        var fmt = function (s) {
+            if (!isFinite(s) || s < 0) s = 0;
+            var m = Math.floor(s / 60);
+            var sec = Math.floor(s % 60);
+            return m + ':' + (sec < 10 ? '0' + sec : sec);
+        };
+
+        document.querySelectorAll('.player').forEach(function (box) {
+            var audio = box.querySelector('audio');
+            var toggle = box.querySelector('.player-toggle');
+            var seek = box.querySelector('.player-seek');
+            var time = box.querySelector('.player-time');
+
+            var paint = function () {
+                var pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+                seek.value = pct;
+                seek.style.background = 'linear-gradient(to right, var(--accent) ' + pct +
+                    '%, var(--line) ' + pct + '%)';
+                time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+            };
+
+            audio.addEventListener('loadedmetadata', paint);
+            audio.addEventListener('timeupdate', paint);
+
+            audio.addEventListener('play', function () {
+                document.querySelectorAll('.player').forEach(function (other) {
+                    if (other !== box) other.classList.remove('playing');
+                });
+                box.classList.add('playing');
+                toggle.setAttribute('aria-label', '暂停');
+            });
+
+            audio.addEventListener('pause', function () {
+                box.classList.remove('playing');
+                toggle.setAttribute('aria-label', '播放');
+            });
+
+            audio.addEventListener('ended', function () {
+                box.classList.remove('playing');
+                audio.currentTime = 0;
+            });
+
+            toggle.addEventListener('click', function () {
+                if (audio.paused) {
+                    document.querySelectorAll('.player audio').forEach(function (a) { a.pause(); });
+                    audio.play();
+                } else {
+                    audio.pause();
+                }
+            });
+
+            seek.addEventListener('input', function () {
+                if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+            });
+
+            paint();
+        });
+    })();
+</script>
+{% endif %}

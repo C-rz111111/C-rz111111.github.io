@@ -57,13 +57,13 @@ netease_comment: false
 # ga_track_id: 
 # ga_domain: 
 
-# Sidebar settings
-sidebar: true
+# Sidebar settings（简洁版不使用侧栏）
+sidebar: false
 sidebar-about-description: "为了一个被许诺的新世界"
 sidebar-avatar: https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEW1eZqTjSqDv-4UI-bMwiHWUqLiwFJOwACux0AAuHeeVa-S4m0dpb5YDwE.jpg
 
 # Featured Tags
-featured-tags: true
+featured-tags: false
 featured-condition-size: 1
 
 # Progressive Web Apps
