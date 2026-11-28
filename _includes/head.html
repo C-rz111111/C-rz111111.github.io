@@ -62,7 +62,8 @@
     <link rel="stylesheet" href="{{ "/css/hux-blog.min.css" | prepend: site.baseurl }}">
 
     <!-- Minimal reading theme（载入最后，覆盖上面的主题样式） -->
-    <link rel="stylesheet" href="{{ "/css/minimal.css" | prepend: site.baseurl }}">
+    <!-- 带构建时间戳：每次部署都是新 URL，避免 Service Worker / 浏览器缓存拿到旧样式 -->
+    <link rel="stylesheet" href="{{ "/css/minimal.css" | prepend: site.baseurl }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 
     <!-- Custom Fonts -->
     <!-- <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
