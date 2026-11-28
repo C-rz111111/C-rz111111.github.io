@@ -29,7 +29,10 @@ concurrency:
 jobs:
   # Build job
   build:
-    runs-on: ubuntu-latest
+    # Pin the runner image: ruby/setup-ruby (v1.207.0) does not recognise newer
+    # GitHub-hosted images (e.g. ubuntu-26.04) and aborts with
+    # "detected as self-hosted". Bump the action + this image together.
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
