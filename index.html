@@ -6,33 +6,76 @@ description: "「为了那片光荣与梦想的土地」"
 
 <h1 class="sr-only">{{ site.title }} — 文章、诗、笔记与音乐</h1>
 
-<a class="hero" href="{{ site.baseurl }}/essays/" aria-label="进入">
-    <span class="hero-column" id="hero-column" aria-hidden="true">
-        <span class="hero-line">水鸟</span>
-        <span class="hero-line">水中鸟</span>
-        <span class="hero-line">鸟中水</span>
-        <span class="hero-line">水中鸟</span>
-    </span>
-</a>
+<div class="hero">
+    <span class="hero-column" id="hero-column"></span>
+</div>
 
 <script>
-    // 把「水鸟 / 水中鸟 / 鸟中水 / 水中鸟」这一组一直重复到页面底部。
-    // 组数随视口高度变化，所以在这里算，不写死。
+    window.__HERO_POSTS__ = [
+        {% for post in site.posts %}
+        { u: {{ post.url | prepend: site.baseurl | jsonify }}, t: {{ post.title | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+    ];
+</script>
+
+<script>
+    // 每一个词都是一条独立的链接，指向随机一篇作品。
+    // 行数按视口高度算，保证正好铺到页面最底端。
     (function () {
         var col = document.getElementById('hero-column');
         if (!col) return;
 
-        var group = col.innerHTML;
+        var WORDS = ['水鸟', '水中鸟', '鸟中水', '水中鸟'];
+        var posts = window.__HERO_POSTS__ || [];
+        var bag = [];
+        var last = null;
+
+        function shuffle(list) {
+            for (var i = list.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = list[i];
+                list[i] = list[j];
+                list[j] = tmp;
+            }
+            return list;
+        }
+
+        // 洗牌后逐个发牌，发完再洗一副；相邻两行不重复同一篇
+        function pick() {
+            if (!posts.length) return null;
+            if (!bag.length) bag = shuffle(posts.slice());
+            var p = bag.pop();
+            if (posts.length > 1 && p === last) {
+                bag.unshift(p);
+                p = bag.pop();
+            }
+            last = p;
+            return p;
+        }
+
+        function makeLine(word) {
+            var p = pick();
+            var el = document.createElement(p ? 'a' : 'span');
+            el.className = 'hero-line';
+            el.textContent = word;
+            if (p) {
+                el.href = p.u;
+                el.title = p.t;
+                el.setAttribute('aria-label', '阅读：' + p.t);
+            }
+            return el;
+        }
 
         function fill() {
-            col.innerHTML = group;
+            col.textContent = '';
             var target = col.parentNode.clientHeight;
+            var i = 0;
             var guard = 0;
-            // 一次加一组，直到铺满；guard 防止死循环
-            while (col.scrollHeight < target && guard < 500) {
-                col.insertAdjacentHTML('beforeend', group);
+            do {
+                col.appendChild(makeLine(WORDS[i % WORDS.length]));
+                i++;
                 guard++;
-            }
+            } while (col.scrollHeight < target && guard < 400);
         }
 
         fill();
@@ -40,7 +83,7 @@ description: "「为了那片光荣与梦想的土地」"
         var timer;
         window.addEventListener('resize', function () {
             clearTimeout(timer);
-            timer = setTimeout(fill, 120);
+            timer = setTimeout(fill, 150);
         });
     })();
 </script>
