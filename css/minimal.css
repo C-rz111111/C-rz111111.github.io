@@ -376,6 +376,12 @@ img {
   margin-top: 0;
 }
 
+/* 正文开头的标题别再叠加 2.3em 的上边距，否则和页头之间空一大块 */
+.post-container > h2:first-child,
+.post-container > h3:first-child {
+  margin-top: 0;
+}
+
 .post-container a {
   color: var(--ink);
   text-decoration: underline;
