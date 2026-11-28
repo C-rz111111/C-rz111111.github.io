@@ -4,11 +4,14 @@
 {% endcomment %}
 
 {%- assign header_img = page.header-img | default: site.header-img -%}
-{%- if header_img contains '://' -%}
 {%- assign header_img_url = header_img -%}
-{%- else -%}
-{%- assign header_img_url = header_img | prepend: '/' | prepend: site.baseurl -%}
+{%- unless header_img_url contains '://' -%}
+{%- assign header_img_first = header_img_url | slice: 0 -%}
+{%- if header_img_first != '/' -%}
+{%- assign header_img_url = header_img_url | prepend: '/' -%}
 {%- endif -%}
+{%- assign header_img_url = header_img_url | prepend: site.baseurl -%}
+{%- endunless -%}
 
 {% if include.type == 'post' or include.type == 'page' %}
 <style type="text/css">
