@@ -1,4 +1,19 @@
 <head>
+{% unless page.gate %}
+    <!-- 门禁：本地没有通行证就先去答题，放在最前面，避免正文闪一下 -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('sn_pass');
+                if (t && (Date.now() - Number(t)) < 2592000000) return;
+            } catch (e) {
+                return; // 存不了就别拦，免得死循环
+            }
+            location.replace('{{ site.baseurl }}/gate/?next=' +
+                encodeURIComponent(location.pathname + location.search));
+        })();
+    </script>
+{% endunless %}
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />

@@ -1,0 +1,62 @@
+---
+layout: gate
+gate: true
+title: 门
+hide-in-nav: true
+permalink: /gate/
+---
+
+<div class="gate">
+    <h1 class="gate-q">水鸟最喜欢什么？</h1>
+
+    <form class="gate-form" id="gate-form" autocomplete="off">
+        <input class="gate-input" id="gate-input" type="text" name="a" autofocus
+            aria-label="回答" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <button class="gate-btn" type="submit">进入</button>
+    </form>
+
+    <p class="gate-err" id="gate-err" hidden>不对</p>
+</div>
+
+<script>
+    (function () {
+        // 答案是「叫」，这里只存它的 SHA-256，源码里看不到明文
+        var HASH = 'b71852847d38252f491303448c342e40457088917b43ab8ee6e375964f9d4726';
+
+        var form = document.getElementById('gate-form');
+        var input = document.getElementById('gate-input');
+        var err = document.getElementById('gate-err');
+
+        function hex(buffer) {
+            return Array.prototype.map.call(new Uint8Array(buffer), function (b) {
+                return ('0' + b.toString(16)).slice(-2);
+            }).join('');
+        }
+
+        function target() {
+            var next = new URLSearchParams(location.search).get('next') || '/';
+            // 只接受站内路径，避免被拿来做跳板
+            return next.charAt(0) === '/' && next.charAt(1) !== '/' ? next : '/';
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var value = input.value.replace(/\s+/g, '');
+            if (!value) return;
+
+            crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)).then(function (buf) {
+                if (hex(buf) === HASH) {
+                    try { localStorage.setItem('sn_pass', String(Date.now())); } catch (e) { }
+                    location.replace(target());
+                } else {
+                    err.hidden = false;
+                    input.value = '';
+                    input.focus();
+                }
+            }).catch(function () {
+                err.textContent = '浏览器不支持校验，请换一个';
+                err.hidden = false;
+            });
+        });
+    })();
+</script>

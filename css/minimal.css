@@ -80,6 +80,76 @@ img {
   padding-right: var(--pad);
 }
 
+/* ---------- 门禁页 ---------- */
+
+.gate-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.gate {
+  width: 100%;
+  max-width: 420px;
+  padding: 0 24px;
+}
+
+.gate-q {
+  margin: 0 0 30px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.gate-form {
+  display: block;
+}
+
+.gate-input {
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 17px;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.15s;
+}
+
+.gate-input:focus {
+  border-color: var(--accent);
+}
+
+.gate-btn {
+  display: block;
+  margin: 18px 0 0 auto;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.gate-btn:hover,
+.gate-btn:focus-visible {
+  color: var(--accent);
+}
+
+.gate-err {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+
 /* ---------- 首页：铺满一屏的重复字 ---------- */
 
 /* 只含「水鸟中」三个字的子集，1.2KB；霞鹜文楷（SIL OFL，允许 web 子集化） */
