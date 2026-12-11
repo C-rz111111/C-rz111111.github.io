@@ -627,6 +627,17 @@ img {
   white-space: pre-line;
 }
 
+/* ---------- 小说里的分节序号 ---------- */
+
+.post-container .sec {
+  margin: 3em 0 1.3em;
+  font-size: 17px;
+  letter-spacing: 0.24em;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 /* ---------- 上一篇 / 下一篇 ---------- */
 
 .post-nav {

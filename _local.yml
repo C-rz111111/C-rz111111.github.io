@@ -1,0 +1,4 @@
+# 本地预览专用，叠加在 _config.yml 之上：
+#   jekyll build --config _config.yml,_local.yml
+# 关掉门禁，省得每次预览都答题。线上构建只读 _config.yml，不会用到这个文件。
+gate: false

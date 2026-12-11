@@ -1,5 +1,5 @@
 <head>
-{% unless page.gate %}
+{% unless page.gate or site.gate == false %}
     <!-- 门禁：本地没有通行证就先去答题，放在最前面，避免正文闪一下 -->
     <script>
         (function () {
